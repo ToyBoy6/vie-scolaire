@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vie scolaire</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f4f1;--sf:#fff;--ink:#14282b;--mut:#5b6b6d;--ln:#d6dfda;--pr:#0f5c5c;--prt:#fff;--hl:#f6d84c;--ok:#23704a;--bad:#b3392e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1b;--sf:#162426;--ink:#e6efee;--mut:#98aaa9;--ln:#2a3d3f;--pr:#5fc1b8;--prt:#0b1516;--ok:#6fcf93;--bad:#ff8a7d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a1b;--sf:#162426;--ink:#e6efee;--mut:#98aaa9;--ln:#2a3d3f;--pr:#5fc1b8;--prt:#0b1516;--ok:#6fcf93;--bad:#ff8a7d;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--pr);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--pr);color:var(--prt)}
+.br{padding:10px 16px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.br b{font-size:1.15rem}.br span{font-size:.85rem;opacity:.9}
+.br button{background:none;color:inherit;border-color:currentColor;padding:2px 10px}
+nav{display:flex;overflow-x:auto;padding:0 8px;scrollbar-width:none}
+nav a{color:inherit;text-decoration:none;padding:10px 12px;white-space:nowrap;font-size:.95rem;opacity:.85}
+nav a.on{opacity:1;font-weight:700;box-shadow:inset 0 -3px var(--hl)}
+:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:1.6rem;margin:.2em 0 0}h2{font-size:1.05rem;margin:0 0 8px}
+.mut{color:var(--mut);margin:.2em 0 0;font-size:.92rem}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:14px;margin-top:12px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--ln)}
+.row:first-of-type{border-top:0}
+button,select,input,textarea{font:inherit;color:var(--ink)}
+button{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:6px 12px;cursor:pointer}
+button.pr{background:var(--pr);color:var(--prt);border-color:var(--pr);font-weight:700}
+button.on{background:var(--hl);color:#14282b;border-color:var(--hl)}
+select,input,textarea{background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:7px 9px;width:100%}
+input[type=checkbox]{width:20px;height:20px}
+.tag{display:inline-block;border-radius:99px;padding:1px 10px;font-size:.8rem;border:1px solid var(--ln)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.n{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end;margin-top:8px}
+.f label{font-size:.85rem;color:var(--mut);display:block}
+.ttw{overflow-x:auto;margin-top:12px;border:1px solid var(--ln);border-radius:10px;background:var(--sf)}
+.tt{display:grid;grid-template-columns:44px repeat(5,1fr);min-width:640px}
+.th{padding:8px;text-align:center;font-weight:700;border-bottom:1px solid var(--ln);font-size:.9rem}
+.th.today{box-shadow:inset 0 -3px var(--hl)}
+.hc,.col{position:relative;height:504px}
+.col{border-left:1px solid var(--ln);background:repeating-linear-gradient(to bottom,transparent 0 55px,var(--ln) 55px 56px)}
+.hc span{position:absolute;right:6px;font-size:.75rem;color:var(--mut);transform:translateY(-50%)}
+.cr{position:absolute;left:3px;right:3px;overflow:hidden;border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 16%,var(--sf));border-radius:6px;padding:3px 6px;font-size:.82rem;line-height:1.25}
+.cr b,.cr span{display:block}.cr span{color:var(--mut)}
+.hw{display:flex;gap:10px;align-items:flex-start}.hw input{flex:none;margin-top:3px;width:20px}
+.hw.d p{text-decoration:line-through;color:var(--mut)}
+.sw{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block;margin-right:8px}
+.bars i{display:block;height:7px;border-radius:4px;margin-top:4px}
+details{border-top:1px solid var(--ln);padding:6px 0}summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.mg{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:12px;margin-top:12px}
+.mg .lst,.mg .det{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:12px}
+.mi{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--ln);border-radius:0;padding:9px 4px;background:none}
+.back{display:none;margin-bottom:8px}
+.lg{max-width:380px;margin:8vh auto 0}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:7px 6px;border-top:1px solid var(--ln);vertical-align:top;font-size:.92rem}
+.sc{overflow-x:auto}.sc table{min-width:560px}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90vw}
+#toast.on{opacity:1}
+@media(max-width:760px){.mg{grid-template-columns:1fr}.mg.open .lst,.mg:not(.open) .det{display:none}.back{display:inline-block}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header hidden id="hd"><div class="br"><b>Vie scolaire</b><span id="who"></span><button data-a="out">Déconnexion</button></div><nav id="nav" aria-label="Sections"></nav></header>
+<main id="app"><p class="mut">Chargement…</p></main><div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const sb=supabase.createClient('https://cyfjkcjbeykrbeqqsbbw.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN5ZmprY2piZXlrcmJlcXFzYmJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MjIyOTcsImV4cCI6MjExMTI5ODI5N30.hjzviP_J4AGxIW6X-Aw6kj__UkTZn1qIgzeFf5c5RGA');
+const $=s=>document.querySelector(s),v=id=>$('#'+id).value;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>(+n).toFixed(2).replace('.',',');
+const fd=(d,o)=>new Date(String(d).slice(0,10)+'T12:00:00').toLocaleDateString('fr-FR',o||{day:'numeric',month:'long'});
+const hh=h=>{const H=Math.floor(h),m=Math.round((h-H)*60);return H+' h'+(m?' '+String(m).padStart(2,'0'):'')};
+const iso=(o=0)=>new Date(Date.now()+o*864e5).toISOString().slice(0,10);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2800)};
+const Q=async p=>{const r=await p;if(r.error){toast(r.error.message);throw r.error}return r.data};
+let me=null,MAT=[],MT={},ELV=[],tab='',sel=null,box='in',comp=0;
+const col=id=>`--c:hsl(${(MAT.findIndex(m=>m.id==id)*47+20)%360} 55% 42%)`;
+const mn=id=>MT[id]?MT[id].nom:id;
+const ename=id=>{const e=ELV.find(x=>x.id==id);return e?e.prenom+' '+e.nom:'élève'};
+const avg=a=>{const w=a.reduce((s,g)=>s+ +g.coef,0);return w?a.reduce((s,g)=>s+g.note*g.coef,0)/w:0};
+const opt=(a,f,l,s)=>a.map(x=>`<option value="${esc(x[f])}" ${x[f]==s?'selected':''}>${esc(l(x))}</option>`).join('');
+const nt=n=>`<span class="n ${n>=10?'':'bad'}">${fmt(n)}</span>`;
+const TABS={eleve:[['notes','Notes'],['edt','Emploi du temps'],['cahier','Cahier de texte'],['vie','Vie scolaire'],['msg','Messagerie'],['bulletin','Bulletin']],prof:[['saisie','Notes'],['cahier','Cahier de texte'],['edt','Emploi du temps'],['msg','Messagerie']],admin:[['eleves','Élèves'],['comptes','Comptes'],['vie','Vie scolaire'],['cahier','Cahier de texte'],['edt','Emploi du temps'],['msg','Messagerie']]};
+const ROLE={eleve:'Élève',prof:'Professeur',admin:'Administration'};
+
+function login(){
+ $('#hd').hidden=true;
+ $('#app').innerHTML=`<form class="card lg" id="lf"><h1>Vie scolaire</h1><p class="mut">Utilise l’adresse e-mail donnée à l’administration. Première visite : saisis cette adresse, choisis un mot de passe, puis clique sur « Créer un compte ». Tu retrouveras ensuite ton espace à chaque connexion.</p><p><label for="em">E-mail</label><input id="em" type="email" autocomplete="username" required></p><p><label for="pw">Mot de passe</label><input id="pw" type="password" minlength="6" autocomplete="current-password" required></p><button class="pr" type="submit">Se connecter</button> <button type="button" data-a="signup">Créer un compte</button></form>`;
+ $('#lf').onsubmit=async e=>{e.preventDefault();const r=await sb.auth.signInWithPassword({email:v('em'),password:v('pw')});if(r.error)return toast('Connexion impossible : '+r.error.message);boot()};
+}
+async function boot(){
+ const{data:{session}}=await sb.auth.getSession();
+ if(!session)return login();
+ const r=await sb.from('profiles').select('*').eq('id',session.user.id).maybeSingle();
+ me=r.data;if(!me)return login();
+ MAT=await Q(sb.from('matieres').select('*').order('coef',{ascending:false}));MT=Object.fromEntries(MAT.map(m=>[m.id,m]));
+ ELV=await Q(sb.from('eleves').select('*').order('nom'));
+ $('#hd').hidden=false;$('#who').textContent=ROLE[me.role]+' : '+me.email;
+ route();
+}
+function route(){const L=TABS[me.role],h=location.hash.slice(1);tab=L.some(t=>t[0]==h)?h:L[0][0];sel=null;comp=0;render();scrollTo(0,0)}
+async function render(){
+ const L=TABS[me.role];
+ $('#nav').innerHTML=L.map(([k,l])=>`<a href="#${k}" class="${k==tab?'on':''}" ${k==tab?'aria-current="page"':''}>${l}</a>`).join('');
+ if(me.role=='eleve'&&!me.eleve_id||me.role=='prof'&&!me.matiere_id){$('#app').innerHTML='<div class="card"><h2>Compte en attente</h2><p>Ton compte n’est pas encore rattaché à '+(me.role=='prof'?'une matière':'un élève')+'. Demande à l’administration de l’associer.</p></div>';return}
+ try{$('#app').innerHTML=await VW[tab]()}catch(e){$('#app').innerHTML='<p class="card bad">Impossible de charger cette page.</p>'}
+}
+function statsOf(N){const rows=MAT.filter(m=>N.some(n=>n.matiere_id==m.id)).map(m=>{const a=N.filter(n=>n.matiere_id==m.id),c=a.filter(n=>n.moyenne_classe!=null);return{m,a,avg:avg(a),cl:c.length?c.reduce((s,n)=>s+ +n.moyenne_classe,0)/c.length:0}});const w=rows.reduce((s,r)=>s+ +r.m.coef,0);return{rows,g:w?rows.reduce((s,r)=>s+r.avg*r.m.coef,0)/w:0,gc:w?rows.reduce((s,r)=>s+r.cl*r.m.coef,0)/w:0}}
+const myNotes=()=>Q(sb.from('notes').select('*').eq('eleve_id',me.eleve_id).order('date_note',{ascending:false}));
+const pick=()=>{sel=sel||(ELV[0]&&ELV[0].id);return ELV.length?`<div class="card"><label class="mut" for="pe">Élève</label><select id="pe" data-a="pick">${opt(ELV,'id',e=>e.prenom+' '+e.nom+' ('+e.classe+')',sel)}</select></div>`:'<p class="card mut">Aucun élève pour le moment.</p>'};
+
+const VW={
+async notes(){const N=await myNotes(),S=statsOf(N);
+ return `<h1>Notes</h1><p class="mut">Moyenne générale : ${fmt(S.g)}. Classe : ${fmt(S.gc)}.</p><section class="card">${S.rows.map(r=>`<details style="${col(r.m.id)}"><summary><span><i class="sw"></i>${esc(r.m.nom)}<br><span class="mut">${esc(r.m.professeur)}, coef. ${String(r.m.coef).replace('.',',')}</span></span><span style="text-align:right">${nt(r.avg)}<br><span class="mut">classe ${fmt(r.cl)}</span></span></summary><div class="bars"><i style="width:${r.avg*5}%;background:var(--c)"></i><i style="width:${r.cl*5}%;background:var(--ln)"></i></div>${r.a.map(g=>`<div class="row"><span>${esc(g.libelle)}<br><span class="mut">${fd(g.date_note)}, coef. ${String(g.coef).replace('.',',')}</span></span><span style="text-align:right">${nt(g.note)}<br><span class="mut">classe ${g.moyenne_classe==null?'–':fmt(g.moyenne_classe)}</span></span></div>`).join('')}</details>`).join('')||'<p class="mut">Aucune note pour le moment.</p>'}</section>`},
+async bulletin(){const S=statsOf(await myNotes());
+ return `<h1>Bulletin</h1><p class="mut">Moyenne générale : ${fmt(S.g)} sur 20. Classe : ${fmt(S.gc)}.</p><section class="card sc"><table><tr><th>Matière</th><th>Élève</th><th>Classe</th></tr>${S.rows.map(r=>`<tr><td>${esc(r.m.nom)}<br><span class="mut">${esc(r.m.professeur)}</span></td><td>${nt(r.avg)}</td><td class="n">${fmt(r.cl)}</td></tr>`).join('')}</table></section>`},
+async edt(){let C=await Q(sb.from('cours').select('*'));if(me.role=='prof')C=C.filter(c=>c.matiere_id==me.matiere_id);
+ const t0=(new Date().getDay()+6)%7,D=['Lun','Mar','Mer','Jeu','Ven'],J=['Lundi','Mardi','Mercredi','Jeudi','Vendredi'];
+ const adm=me.role=='admin'?`<section class="card"><h2>Ajouter un cours</h2><div class="f"><div><label for="cm">Matière</label><select id="cm">${opt(MAT,'id',m=>m.nom)}</select></div><div><label for="cj">Jour</label><select id="cj">${J.map((j,i)=>`<option value="${i}">${j}</option>`).join('')}</select></div><div><label for="cd">Début</label><input id="cd" type="time" value="08:00"></div><div><label for="ce">Fin</label><input id="ce" type="time" value="09:00"></div><div><label for="cs">Salle</label><input id="cs"></div></div><p><button class="pr" data-a="addCours">Ajouter</button></p></section><section class="card"><h2>Tous les cours</h2>${C.slice().sort((a,b)=>a.jour-b.jour||a.debut-b.debut).map(c=>`<div class="row"><span>${J[c.jour]}, ${hh(c.debut)} à ${hh(c.fin)}<br><span class="mut">${esc(mn(c.matiere_id))}, salle ${esc(c.salle)}</span></span><button data-a="delCours" data-v="${c.id}">Supprimer</button></div>`).join('')||'<p class="mut">Aucun cours.</p>'}</section>`:'';
+ return `<h1>Emploi du temps</h1><p class="mut">Semaine type</p><div class="ttw"><div class="tt"><div class="th"></div>${D.map((d,i)=>`<div class="th ${i==t0?'today':''}">${d}</div>`).join('')}<div class="hc">${Array.from({length:10},(_,i)=>`<span style="top:${i*56}px">${8+i} h</span>`).join('')}</div>${D.map((d,i)=>`<div class="col">${C.filter(c=>c.jour==i).map(c=>`<div class="cr" style="${col(c.matiere_id)};top:${(c.debut-8)*56}px;height:${(c.fin-c.debut)*56-3}px"><b>${esc(mn(c.matiere_id))}</b><span>${esc(c.salle)}</span><span>${hh(c.debut)}</span></div>`).join('')}</div>`).join('')}</div></div>${adm}`},
+async cahier(){const L=await Q(sb.from('devoirs').select('*').order('date_cours',{ascending:false}));
+ let DN={};try{DN=JSON.parse(localStorage.getItem('vs_done')||'{}')}catch(e){}
+ const staff=me.role!='eleve';
+ const form=staff?`<section class="card"><h2>Ajouter au cahier de texte</h2><div class="f">${me.role=='admin'?`<div><label for="dm">Matière</label><select id="dm">${opt(MAT,'id',m=>m.nom)}</select></div>`:''}<div><label for="dc">Date du cours</label><input id="dc" type="date" value="${iso()}"></div><div><label for="dr">À rendre le</label><input id="dr" type="date"></div></div><p><label class="mut" for="ct">Contenu du cours</label><textarea id="ct" rows="2"></textarea></p><p><label class="mut" for="tw">Travail à faire</label><textarea id="tw" rows="2"></textarea></p><button class="pr" data-a="addDev">Ajouter</button></section>`:'';
+ const can=d=>me.role=='admin'||me.role=='prof'&&d.matiere_id==me.matiere_id;
+ return `<h1>Cahier de texte</h1>${form}`+L.map(d=>`<article class="card" style="${col(d.matiere_id)}"><h2><i class="sw"></i>${esc(mn(d.matiere_id))}</h2><p class="mut">Cours du ${fd(d.date_cours)}</p><p>${esc(d.contenu)}</p>${d.travail?(me.role=='eleve'?`<label class="hw ${DN[d.id]?'d':''}"><input type="checkbox" data-a="done" data-v="${d.id}" ${DN[d.id]?'checked':''}><p style="margin:0"><b>À faire${d.date_rendu?' pour le '+fd(d.date_rendu):''}</b><br>${esc(d.travail)}</p></label>`:`<p><b>À faire${d.date_rendu?' pour le '+fd(d.date_rendu):''}</b><br>${esc(d.travail)}</p>`):'<p class="mut">Pas de travail donné.</p>'}${can(d)?`<button data-a="delDev" data-v="${d.id}">Supprimer</button>`:''}</article>`).join('')},
+async saisie(){if(!ELV.length)return pick();
+ const N=await Q(sb.from('notes').select('*').eq('eleve_id',pick()&&sel).eq('matiere_id',me.matiere_id).order('date_note',{ascending:false}));
+ return `<h1>Notes de ${esc(mn(me.matiere_id))}</h1>${pick()}<section class="card"><h2>Ajouter une note</h2><div class="f"><div><label for="nl">Libellé</label><input id="nl"></div><div><label for="nd">Date</label><input id="nd" type="date" value="${iso()}"></div><div><label for="nn">Note /20</label><input id="nn" type="number" min="0" max="20" step="0.5"></div><div><label for="nc">Coef.</label><input id="nc" type="number" min="0.5" max="5" step="0.5" value="1"></div><div><label for="nm">Moy. classe</label><input id="nm" type="number" min="0" max="20" step="0.1"></div></div><p><button class="pr" data-a="addNote">Ajouter</button></p></section><section class="card"><h2>Moyenne : ${N.length?fmt(avg(N)):'–'}</h2>${N.map(g=>`<div class="row"><span>${esc(g.libelle)}<br><span class="mut">${fd(g.date_note)}, coef. ${String(g.coef).replace('.',',')}</span></span><span>${nt(g.note)} <button data-a="delNote" data-v="${g.id}" aria-label="Supprimer">Supprimer</button></span></div>`).join('')||'<p class="mut">Aucune note saisie.</p>'}</section>`},
+async eleves(){const P=await Q(sb.from('profiles').select('email,eleve_id'));
+ return `<h1>Élèves</h1><section class="card"><h2>Ajouter un élève</h2><div class="f"><div><label for="ep">Prénom</label><input id="ep"></div><div><label for="en">Nom</label><input id="en"></div><div><label for="ec">Classe</label><input id="ec" value="3e B"></div></div><p><button class="pr" data-a="addElv">Ajouter</button></p></section><section class="card">${ELV.map(e=>`<div class="row"><span>${esc(e.prenom)} ${esc(e.nom)}<br><span class="mut">${esc(e.classe)}, compte : ${esc(P.filter(p=>p.eleve_id==e.id).map(p=>p.email).join(', ')||'aucun')}</span></span><button data-a="delElv" data-v="${e.id}">Supprimer</button></div>`).join('')||'<p class="mut">Aucun élève.</p>'}</section>`},
+async comptes(){const P=await Q(sb.from('profiles').select('*').order('created_at')),I=await Q(sb.from('invitations').select('*').order('created_at'));
+ return `<h1>Comptes</h1><section class="card"><h2>Inviter quelqu’un</h2><p class="mut">Entre l’adresse e-mail de la personne et son rôle. Quand elle créera son compte avec cette adresse, elle arrivera directement dans le bon espace.</p><div class="f"><div><label for="ie">E-mail</label><input id="ie" type="email"></div><div><label for="ir">Rôle</label><select id="ir"><option value="eleve">Élève</option><option value="prof">Professeur</option><option value="admin">Administration</option></select></div><div><label for="il">Élève (si rôle élève)</label><select id="il">${opt(ELV,'id',e=>e.prenom+' '+e.nom)}</select></div><div><label for="im">Matière (si rôle professeur)</label><select id="im">${opt(MAT,'id',m=>m.nom)}</select></div></div><p><button class="pr" data-a="addInv">Inviter</button></p>${I.map(i=>`<div class="row"><span>${esc(i.email)}<br><span class="mut">${ROLE[i.role]}, en attente de création du compte</span></span><button data-a="delInv" data-v="${esc(i.email)}">Annuler</button></div>`).join('')}</section><p class="mut">Les comptes déjà créés se modifient ci-dessous : choisis le rôle puis enregistre.</p><section class="card sc"><table><tr><th>E-mail</th><th>Rôle</th><th>Élève</th><th>Matière</th><th></th></tr>${P.map(p=>`<tr data-id="${p.id}"><td>${esc(p.email)}</td><td><select class="r"><option value="eleve" ${p.role=='eleve'?'selected':''}>Élève</option><option value="prof" ${p.role=='prof'?'selected':''}>Professeur</option><option value="admin" ${p.role=='admin'?'selected':''}>Administration</option></select></td><td><select class="e"><option value="">Aucun</option>${opt(ELV,'id',e=>e.prenom+' '+e.nom,p.eleve_id)}</select></td><td><select class="m"><option value="">Aucune</option>${opt(MAT,'id',m=>m.nom,p.matiere_id)}</select></td><td><button class="pr" data-a="saveCpt">Enregistrer</button></td></tr>`).join('')}</table></section>`},
+async vie(){
+ if(me.role=='eleve'){const L=await Q(sb.from('vie_scolaire').select('*').eq('eleve_id',me.eleve_id).order('date_evt',{ascending:false}));
+  return `<h1>Vie scolaire</h1><section class="card">${L.map(e=>`<div class="row"><span>${esc(e.description)}<br><span class="mut">${fd(e.date_evt)}</span></span>${e.type=='observation'?'<span class="tag">Observation</span>':e.justifie?'<span class="tag ok">Justifié</span>':`<button class="pr" data-a="justif" data-v="${e.id}">Justifier</button>`}</div>`).join('')||'<p class="mut">Rien à signaler.</p>'}</section>`}
+ if(!ELV.length)return pick();
+ const L=await Q(sb.from('vie_scolaire').select('*').eq('eleve_id',pick()&&sel).order('date_evt',{ascending:false}));
+ return `<h1>Vie scolaire</h1>${pick()}<section class="card"><h2>Ajouter un évènement</h2><div class="f"><div><label for="vt">Type</label><select id="vt"><option value="absence">Absence</option><option value="retard">Retard</option><option value="observation">Observation</option></select></div><div><label for="vd">Date</label><input id="vd" type="date" value="${iso()}"></div></div><p><label class="mut" for="vx">Description</label><input id="vx"></p><button class="pr" data-a="addVie">Ajouter</button></section><section class="card">${L.map(e=>`<div class="row"><span>${esc(e.description)}<br><span class="mut">${fd(e.date_evt)}, ${e.type}</span></span><span>${e.type!='observation'?`<button data-a="togVie" data-v="${e.id}" data-j="${e.justifie}">${e.justifie?'Justifié':'Non justifié'}</button> `:''}<button data-a="delVie" data-v="${e.id}">Supprimer</button></span></div>`).join('')||'<p class="mut">Rien à signaler.</p>'}</section>`},
+async msg(){const L=await Q(sb.from('messages').select('*').order('envoye_le',{ascending:false}));
+ const m=L.find(x=>x.id==sel),lab=x=>me.role=='eleve'?(x.destinataire?'Envoyé à '+(x.destinataire=='admin'?'l’administration':MT[x.destinataire]?MT[x.destinataire].professeur:x.destinataire):x.expediteur):(x.destinataire?'De '+x.expediteur:'À '+ename(x.eleve_id));
+ const dest=me.role=='eleve'?`<select id="mt">${MAT.map(t=>`<option value="${t.id}">${esc(t.professeur)} (${esc(t.nom)})</option>`).join('')}<option value="admin">Administration</option></select>`:`<select id="mt">${opt(ELV,'id',e=>e.prenom+' '+e.nom)}</select>`;
+ const det=comp?`<h2>Nouveau message</h2><label class="mut" for="mt">Destinataire</label>${dest}<p></p><label class="mut" for="ms">Objet</label><input id="ms"><p></p><label class="mut" for="mb">Message</label><textarea id="mb" rows="7"></textarea><p><button class="pr" data-a="send">Envoyer</button></p>`:m?`<h2>${esc(m.objet)}</h2><p class="mut">${esc(lab(m))}, ${fd(m.envoye_le)}</p><p>${esc(m.corps).replace(/\n/g,'<br>')}</p>`:'<p class="mut">Choisis un message ou écris-en un.</p>';
+ return `<h1>Messagerie</h1><div class="mg ${m||comp?'open':''}"><div class="lst"><button class="pr" data-a="comp" style="width:100%;margin-bottom:6px">Nouveau message</button>${L.map(x=>`<button class="mi" data-a="sel" data-v="${x.id}"><b>${esc(x.objet)}</b><br><span class="mut">${esc(lab(x))}, ${fd(x.envoye_le,{day:'numeric',month:'short'})}</span></button>`).join('')||'<p class="mut">Aucun message.</p>'}</div><div class="det"><button class="back" data-a="back">Retour</button>${det}</div></div>`}
+};
+const ok=m=>{toast(m)};
+const A={
+ out:async()=>{await sb.auth.signOut();me=null;login();return false},
+ signup:async()=>{const em=v('em'),pw=v('pw');if(!em||pw.length<6)return toast('Entre un e-mail et un mot de passe de 6 caractères minimum.')||false;const r=await sb.auth.signUp({email:em,password:pw});if(r.error)return toast(r.error.message)||false;if(r.data.session)boot();else toast('Compte créé. Confirme ton adresse e-mail si on te le demande, puis connecte-toi.');return false},
+ done:b=>{let D={};try{D=JSON.parse(localStorage.getItem('vs_done')||'{}')}catch(e){}D[b.dataset.v]=b.checked;try{localStorage.setItem('vs_done',JSON.stringify(D))}catch(e){}return false},
+ pick:b=>{sel=+b.value},
+ justif:async b=>{await Q(sb.rpc('justifier',{evt:+b.dataset.v}));ok('Absence justifiée.')},
+ addDev:async()=>{if(!v('ct').trim())return toast('Ajoute le contenu du cours.')||false;await Q(sb.from('devoirs').insert({classe:'3e B',matiere_id:me.role=='prof'?me.matiere_id:v('dm'),date_cours:v('dc'),contenu:v('ct').trim(),travail:v('tw').trim()||null,date_rendu:v('dr')||null}));ok('Ajouté.')},
+ delDev:async b=>{await Q(sb.from('devoirs').delete().eq('id',b.dataset.v))},
+ addNote:async()=>{const n=parseFloat(v('nn'));if(!v('nl').trim()||isNaN(n)||n<0||n>20)return toast('Entre un libellé et une note entre 0 et 20.')||false;await Q(sb.from('notes').insert({eleve_id:sel,matiere_id:me.matiere_id,libelle:v('nl').trim(),date_note:v('nd'),note:n,coef:parseFloat(v('nc'))||1,moyenne_classe:v('nm')===''?null:parseFloat(v('nm'))}));ok('Note ajoutée.')},
+ delNote:async b=>{await Q(sb.from('notes').delete().eq('id',b.dataset.v))},
+ addElv:async()=>{if(!v('ep').trim()||!v('en').trim())return toast('Entre un prénom et un nom.')||false;await Q(sb.from('eleves').insert({prenom:v('ep').trim(),nom:v('en').trim(),classe:v('ec').trim()||'3e B'}));ELV=await Q(sb.from('eleves').select('*').order('nom'));ok('Élève ajouté.')},
+ delElv:async b=>{if(!confirm('Supprimer cet élève et toutes ses données ?'))return false;await Q(sb.from('eleves').delete().eq('id',b.dataset.v));ELV=await Q(sb.from('eleves').select('*').order('nom'));sel=null},
+ saveCpt:async b=>{const tr=b.closest('tr'),r=tr.querySelector('.r').value,e=tr.querySelector('.e').value,m=tr.querySelector('.m').value;
+  const{data:{session}}=await sb.auth.getSession();if(tr.dataset.id==session.user.id&&r!='admin')return toast('Tu ne peux pas retirer ton propre rôle d’administration.')||false;
+  await Q(sb.from('profiles').update({role:r,eleve_id:r=='eleve'&&e?+e:null,matiere_id:r=='prof'&&m?m:null}).eq('id',tr.dataset.id));ok('Compte enregistré.')},
+ addCours:async()=>{const tm=s=>{const[h,m]=s.split(':').map(Number);return h+m/60};if(!v('cd')||!v('ce'))return toast('Entre une heure de début et une heure de fin.')||false;const d=tm(v('cd')),f=tm(v('ce'));if(f<=d)return toast('La fin doit être après le début.')||false;await Q(sb.from('cours').insert({classe:'3e B',jour:+v('cj'),debut:d,fin:f,matiere_id:v('cm'),salle:v('cs').trim()||'–'}));ok('Cours ajouté.')},
+ delCours:async b=>{await Q(sb.from('cours').delete().eq('id',b.dataset.v))},
+ addInv:async()=>{const em=v('ie').trim().toLowerCase(),r=v('ir');if(!em.includes('@'))return toast('Entre une adresse e-mail valide.')||false;await Q(sb.from('invitations').upsert({email:em,role:r,eleve_id:r=='eleve'?(+v('il')||null):null,matiere_id:r=='prof'?v('im'):null}));ok('Invitation enregistrée. La personne peut créer son compte.')},
+ delInv:async b=>{await Q(sb.from('invitations').delete().eq('email',b.dataset.v))},
+ addVie:async()=>{if(!v('vx').trim())return toast('Ajoute une description.')||false;await Q(sb.from('vie_scolaire').insert({eleve_id:sel,type:v('vt'),date_evt:v('vd'),description:v('vx').trim(),justifie:false}));ok('Ajouté.')},
+ togVie:async b=>{await Q(sb.from('vie_scolaire').update({justifie:b.dataset.j!='true'}).eq('id',b.dataset.v))},
+ delVie:async b=>{await Q(sb.from('vie_scolaire').delete().eq('id',b.dataset.v))},
+ sel:b=>{sel=+b.dataset.v;comp=0},back:()=>{sel=null;comp=0},comp:()=>{comp=1;sel=null},
+ send:async()=>{const s=v('ms').trim(),t=v('mb').trim();if(!s||!t)return toast('Ajoute un objet et un message.')||false;
+  const row=me.role=='eleve'?{eleve_id:me.eleve_id,expediteur:ename(me.eleve_id),destinataire:v('mt'),objet:s,corps:t}:{eleve_id:+v('mt'),expediteur:me.role=='prof'?mn(me.matiere_id)+' ('+(MT[me.matiere_id]||{}).professeur+')':'Administration',destinataire:null,objet:s,corps:t};
+  await Q(sb.from('messages').insert(row));comp=0;ok('Message envoyé.')}
+};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||b.tagName=='SELECT'||b.type=='checkbox')return;try{if(await A[b.dataset.a](b)!==false)render()}catch(x){}});
+document.addEventListener('change',async e=>{const b=e.target.closest('select[data-a],input[data-a]');if(!b)return;try{if(await A[b.dataset.a](b)!==false)render()}catch(x){}});
+addEventListener('hashchange',()=>{if(me)route()});
+boot();
+</script></body></html>
